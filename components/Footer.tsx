@@ -1,3 +1,4 @@
+import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import Link from "next/link";
 import { EmailLink, SocialLinks } from "@/components/SocialLinks";
 
@@ -14,6 +15,7 @@ export function Footer(): React.JSX.Element {
           <Link href="/privacy-policy/">Privacy</Link>
           <Link href="/contact-us/">Contact</Link>
           <Link href="/search/">Search</Link>
+          <AnalyticsConsent />
         </div>
         <p className="copyright">© {new Date().getFullYear()} Mindfulness Journey</p>
       </div>

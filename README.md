@@ -49,9 +49,17 @@ No Node server, database, CMS, authentication, API, or server action is used aft
 
 ## Azure deployment
 
-The existing workflow at `.github/workflows/azure-static-web-apps-green-island-071796b10.yml` is intentionally unchanged. It builds from `/`, uses no API location, publishes `out`, and uses the repository's existing Azure Static Web Apps secret. A push to `main` triggers the established deployment to the Azure-generated hostname.
+The existing workflow at `.github/workflows/azure-static-web-apps-green-island-071796b10.yml` builds from `/`, uses no API location, publishes `out`, and uses the repository's existing Azure Static Web Apps secret. A push to `main` triggers the established deployment to the Azure-generated hostname.
 
 Do not add another Azure workflow, rename the deployment secret, purge a CDN, modify DNS, or remove the existing WordPress hosting as part of this migration. Production-domain switching is a separate manual step after review.
+
+## Optional Google Analytics
+
+Set the GitHub Actions repository variable `NEXT_PUBLIC_GA_ID` to the public GA4 measurement ID. The Azure workflow passes it to the static build on pushes to main. Pull request previews omit analytics. Rebuild after changing the ID. For local testing, set the same variable in `.env.local`.
+
+The shared footer loads the Google tag only after acceptance. Cookie settings lets visitors withdraw consent. The site relies on GA4 enhanced measurement for browser history changes. Keep this option enabled for client-side navigation.
+
+Check a fresh browser session before release. Decline and verify there are no Google Analytics requests. Accept through Cookie settings and check for one `page_view` on initial load and one per internal navigation. Decline again and verify that the GA cookies disappear. After deployment, confirm the measurement ID in Tag Assistant and check GA4 Realtime.
 
 ## Publish new content
 

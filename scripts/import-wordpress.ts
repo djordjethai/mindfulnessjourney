@@ -189,7 +189,10 @@ function applyStaticPageOverrides(item: ContentItem): ContentItem {
       ...item,
       excerpt: "A plain-language privacy note for the static Mindfulness Journey website.",
       contentHtml: `<h2>About this website</h2>
-<p>Mindfulness Journey is a static website. It has no user accounts, comments, contact forms, newsletter signup, advertising, or on-site payment features. The site itself does not use analytics or set marketing cookies.</p>
+<p>Mindfulness Journey is a static website. It has no user accounts, comments, contact forms, newsletter signup, advertising, or on-site payment features.</p>
+<h2>Optional analytics cookies</h2>
+<p>If you accept, Google Analytics 4 uses cookies to measure page visits and interactions. Google receives information such as page URLs, referrers, browser and device details, and approximate location derived from your IP address. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses this information</a>.</p>
+<p>Analytics stays off until you accept. This browser stores your choice in local storage until you change it or clear site data. Use Cookie settings in the footer to accept or decline at any time. Withdrawing consent stops future tracking and removes this site's Google Analytics cookies.</p>
 <h2>Email</h2>
 <p>If you choose to contact me by email, the message is handled by your email provider and the recipient email provider. Only include information you are comfortable sending by email.</p>
 <h2>External websites</h2>
